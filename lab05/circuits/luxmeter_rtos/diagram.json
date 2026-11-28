@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "author": "Богдан Яковенко",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-text", "id": "title", "top": -245, "left": -270, "attrs": { "text": "ЛР5: люксметр FreeRTOS" } },
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": -20, "left": -245, "attrs": {} },
+    { "type": "wokwi-ds1307", "id": "rtc", "top": -190, "left": -25, "attrs": { "initTime": "2026-11-28T09:00:00" } },
+    { "type": "wokwi-lcd1602", "id": "lcd", "top": -200, "left": 250, "attrs": { "pins": "i2c", "i2cAddress": "0x27", "background": "blue", "color": "white" } },
+    { "type": "wokwi-photoresistor-sensor", "id": "ldr", "top": 235, "left": -190, "attrs": { "lux": "100", "rl10": "50", "gamma": "0.7" } },
+    { "type": "wokwi-membrane-keypad", "id": "keypad", "top": 90, "left": 255, "attrs": {} },
+    { "type": "wokwi-text", "id": "sensorLabel", "top": 390, "left": -210, "attrs": { "text": "Освещённость (lux)" } },
+    { "type": "wokwi-text", "id": "keysLabel", "top": 340, "left": 260, "attrs": { "text": "A: дата/время   D: EEPROM" } }
+  ],
+  "connections": [
+    [ "uno:A4", "lcd:SDA", "blue", [ "v-55", "h410", "v-75" ] ],
+    [ "uno:A5", "lcd:SCL", "yellow", [ "v-40", "h425", "v-90" ] ],
+    [ "lcd:SDA", "rtc:SDA", "blue", [ "v25", "h-275" ] ],
+    [ "lcd:SCL", "rtc:SCL", "yellow", [ "v40", "h-275" ] ],
+    [ "lcd:VCC", "rtc:5V", "red", [ "v55", "h-275" ] ],
+    [ "lcd:GND", "rtc:GND", "black", [ "v70", "h-275" ] ],
+    [ "rtc:5V", "uno:5V", "red", [ "h-35", "v215", "h-55" ] ],
+    [ "rtc:GND", "uno:GND.2", "black", [ "h-20", "v230", "h-70" ] ],
+
+    [ "ldr:AO", "uno:A0", "green", [ "v-45", "h20" ] ],
+    [ "ldr:VCC", "uno:5V", "red", [ "h-25", "v-70", "h5" ] ],
+    [ "ldr:GND", "uno:GND.2", "black", [ "h-10", "v-90", "h-10" ] ],
+
+    [ "keypad:R1", "uno:9", "#7c3aed", [ "h-35", "v-35", "h-275" ] ],
+    [ "keypad:R2", "uno:8", "#8b5cf6", [ "h-50", "v-20", "h-260" ] ],
+    [ "keypad:R3", "uno:7", "#a78bfa", [ "h-65", "v-5", "h-245" ] ],
+    [ "keypad:R4", "uno:6", "#c4b5fd", [ "h-80", "v10", "h-230" ] ],
+    [ "keypad:C1", "uno:5", "#0f766e", [ "h-95", "v25", "h-215" ] ],
+    [ "keypad:C2", "uno:4", "#0d9488", [ "h-110", "v40", "h-200" ] ],
+    [ "keypad:C3", "uno:3", "#14b8a6", [ "h-125", "v55", "h-185" ] ],
+    [ "keypad:C4", "uno:2", "#2dd4bf", [ "h-140", "v70", "h-170" ] ]
+  ],
+  "serialMonitor": { "display": "always", "newline": "lf" },
+  "dependencies": {}
+}

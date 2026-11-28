@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "author": "Богдан Яковенко",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-text", "id": "title", "top": -135, "left": -230, "attrs": { "text": "ЛР5: калибровка фоторезистора" } },
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 20, "left": -245, "attrs": {} },
+    { "type": "wokwi-lcd1602", "id": "lcd", "top": -90, "left": 120, "attrs": { "pins": "i2c", "i2cAddress": "0x27", "background": "blue", "color": "white" } },
+    { "type": "wokwi-photoresistor-sensor", "id": "ldr", "top": 180, "left": 195, "attrs": { "lux": "100", "rl10": "50", "gamma": "0.7" } },
+    { "type": "wokwi-text", "id": "ldrLabel", "top": 330, "left": 175, "attrs": { "text": "LDR module: AO -> A0" } }
+  ],
+  "connections": [
+    [ "lcd:VCC", "uno:5V", "red", [ "h-45", "v190", "h-230" ] ],
+    [ "lcd:GND", "uno:GND.2", "black", [ "h-30", "v210", "h-245" ] ],
+    [ "lcd:SDA", "uno:A4", "blue", [ "h-65", "v155", "h-200" ] ],
+    [ "lcd:SCL", "uno:A5", "yellow", [ "h-80", "v135", "h-185" ] ],
+    [ "ldr:AO", "uno:A0", "green", [ "h-45", "v-35", "h-230" ] ],
+    [ "ldr:VCC", "uno:5V", "red", [ "h-25", "v-55", "h-250" ] ],
+    [ "ldr:GND", "uno:GND.2", "black", [ "h-10", "v-75", "h-265" ] ]
+  ],
+  "serialMonitor": { "display": "always", "newline": "lf" },
+  "dependencies": {}
+}

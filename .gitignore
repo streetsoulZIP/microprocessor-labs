@@ -24,6 +24,7 @@ labs/*/results/*.log
 !lab00/report.pdf
 !lab03/report.pdf
 !lab04/report.pdf
+!lab05/report.pdf
 
 # Local verification renders and raw tool output are not publication material
 artifacts/report-renders/
@@ -52,6 +53,8 @@ artifacts/build-logs/*.log
 /lab04/tests/
 /lab04/report.docx
 /lab04/*.mp4
+/lab05/tests/
+/lab05/report.docx
 
 # Local course infrastructure and AI working material; keep the public repo concise
 /AGENTS.md
