@@ -1,5 +1,7 @@
 # Лабораторная работа №4 — изучение методов индикации
 
+**Авторы:** Яковенко Богдан Елисеевич, Яковлев Олег Романович, Фатеев Никита Сергеевич, Филюхин Алексей Игоревич, Русских Степан Антонович. Группа 3-110-ИАИТ.
+
 [Отчёт PDF](report.pdf) · [Видео 1](media/task1-tft-demo.mp4) · [Видео 2](media/task2-sevenseg-timer-demo.mp4) · [Видео 3](media/task3-sevenseg-595-demo.mp4) · [Видео 4](media/task4-matrix-animation-demo.mp4) · [Видео 5](media/task5-matrix-scroll-demo.mp4) · [Видео 6](media/task6-lcd-status-demo.mp4) · [Исходный код](src/) · [Схемы Wokwi](circuits/) · [Ответы на вопросы](questions.md)
 
 ## Что реализовано
