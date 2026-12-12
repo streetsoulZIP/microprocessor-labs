@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "author": "Богдан Яковенко",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 30, "left": 0, "attrs": {} },
+    { "type": "wokwi-photoresistor-sensor", "id": "ldr", "top": -12, "left": -220, "attrs": { "lux": "100", "rl10": "50", "gamma": "0.7" } },
+    { "type": "wokwi-led", "id": "led1", "top": 9, "left": 165, "attrs": { "color": "red" } },
+    { "type": "wokwi-led", "id": "led2", "top": 9, "left": 245, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "led3", "top": 9, "left": 325, "attrs": { "color": "blue" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 81, "left": 169, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 81, "left": 249, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r3", "top": 81, "left": 329, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-text", "id": "title", "top": -114, "left": -24, "attrs": { "text": "ЛР №7 · Люксметр ESP32" } },
+    { "type": "wokwi-text", "id": "sensor", "top": -60, "left": -227, "attrs": { "text": "Датчик света · GPIO34" } },
+    { "type": "wokwi-text", "id": "label1", "top": -47, "left": 142, "attrs": { "text": "LED 1 · 16" } },
+    { "type": "wokwi-text", "id": "label2", "top": -47, "left": 222, "attrs": { "text": "LED 2 · 17" } },
+    { "type": "wokwi-text", "id": "label3", "top": -47, "left": 302, "attrs": { "text": "LED 3 · 18" } }
+  ],
+  "connections": [
+    [ "ldr:AO", "esp:D34", "green", [ "h25", "v69" ] ],
+    [ "ldr:VCC", "esp:3V3", "red", [ "h12", "v230" ] ],
+    [ "ldr:GND", "esp:GND.1", "black", [ "h0", "v208" ] ],
+    [ "esp:RX2", "led1:A", "red", [ "h42", "v-120" ] ],
+    [ "esp:TX2", "led2:A", "green", [ "h105", "v-107" ] ],
+    [ "esp:D18", "led3:A", "blue", [ "h170", "v-80" ] ],
+    [ "led1:C", "r1:1", "black", [] ],
+    [ "led2:C", "r2:1", "black", [] ],
+    [ "led3:C", "r3:1", "black", [] ],
+    [ "r1:2", "esp:GND.2", "black", [ "v92", "h-70" ] ],
+    [ "r2:2", "r1:2", "black", [ "v92", "h-80" ] ],
+    [ "r3:2", "r2:2", "black", [ "v92", "h-80" ] ],
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ]
+  ],
+  "dependencies": {}
+}

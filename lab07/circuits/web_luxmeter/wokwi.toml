@@ -1,0 +1,8 @@
+[wokwi]
+version = 1
+firmware = "../../../build/lab07/web_luxmeter/web_luxmeter.ino.merged.bin"
+elf = "../../../build/lab07/web_luxmeter/web_luxmeter.ino.elf"
+
+[[net.forward]]
+from = "localhost:8180"
+to = "target:80"
